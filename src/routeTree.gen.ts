@@ -13,7 +13,17 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as RegisterRouteImport } from './routes/register'
+import { Route as AuthenticatedCommunityRouteImport } from './routes/_authenticated/community'
 import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
+import { Route as AuthenticatedGalacticAllianceRouteImport } from './routes/_authenticated/galactic-alliance'
+import { Route as AuthenticatedLecturesRouteImport } from './routes/_authenticated/lectures'
+import { Route as AuthenticatedMessagesRouteImport } from './routes/_authenticated/messages'
+import { Route as AuthenticatedProfileRouteImport } from './routes/_authenticated/profile'
+import { Route as AuthenticatedScienceMissionsRouteImport } from './routes/_authenticated/science-missions'
+import { Route as AuthenticatedSettingsRouteImport } from './routes/_authenticated/settings'
+import { Route as AuthenticatedSpaceExplorationRouteImport } from './routes/_authenticated/space-exploration'
+import { Route as AuthenticatedSpaceHomeRouteImport } from './routes/_authenticated/space-home'
+import { Route as AuthenticatedVirtualLabRouteImport } from './routes/_authenticated/virtual-lab'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -34,9 +44,62 @@ const RegisterRoute = RegisterRouteImport.update({
   path: '/register',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedCommunityRoute = AuthenticatedCommunityRouteImport.update({
+  id: '/community',
+  path: '/community',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 const AuthenticatedDashboardRoute = AuthenticatedDashboardRouteImport.update({
   id: '/dashboard',
   path: '/dashboard',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedGalacticAllianceRoute =
+  AuthenticatedGalacticAllianceRouteImport.update({
+    id: '/galactic-alliance',
+    path: '/galactic-alliance',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedLecturesRoute = AuthenticatedLecturesRouteImport.update({
+  id: '/lectures',
+  path: '/lectures',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedMessagesRoute = AuthenticatedMessagesRouteImport.update({
+  id: '/messages',
+  path: '/messages',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedProfileRoute = AuthenticatedProfileRouteImport.update({
+  id: '/profile',
+  path: '/profile',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedScienceMissionsRoute =
+  AuthenticatedScienceMissionsRouteImport.update({
+    id: '/science-missions',
+    path: '/science-missions',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedSettingsRoute = AuthenticatedSettingsRouteImport.update({
+  id: '/settings',
+  path: '/settings',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedSpaceExplorationRoute =
+  AuthenticatedSpaceExplorationRouteImport.update({
+    id: '/space-exploration',
+    path: '/space-exploration',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedSpaceHomeRoute = AuthenticatedSpaceHomeRouteImport.update({
+  id: '/space-home',
+  path: '/space-home',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedVirtualLabRoute = AuthenticatedVirtualLabRouteImport.update({
+  id: '/virtual-lab',
+  path: '/virtual-lab',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
 
@@ -44,13 +107,33 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/login': typeof LoginRoute
   '/register': typeof RegisterRoute
+  '/community': typeof AuthenticatedCommunityRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
+  '/galactic-alliance': typeof AuthenticatedGalacticAllianceRoute
+  '/lectures': typeof AuthenticatedLecturesRoute
+  '/messages': typeof AuthenticatedMessagesRoute
+  '/profile': typeof AuthenticatedProfileRoute
+  '/science-missions': typeof AuthenticatedScienceMissionsRoute
+  '/settings': typeof AuthenticatedSettingsRoute
+  '/space-exploration': typeof AuthenticatedSpaceExplorationRoute
+  '/space-home': typeof AuthenticatedSpaceHomeRoute
+  '/virtual-lab': typeof AuthenticatedVirtualLabRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/login': typeof LoginRoute
   '/register': typeof RegisterRoute
+  '/community': typeof AuthenticatedCommunityRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
+  '/galactic-alliance': typeof AuthenticatedGalacticAllianceRoute
+  '/lectures': typeof AuthenticatedLecturesRoute
+  '/messages': typeof AuthenticatedMessagesRoute
+  '/profile': typeof AuthenticatedProfileRoute
+  '/science-missions': typeof AuthenticatedScienceMissionsRoute
+  '/settings': typeof AuthenticatedSettingsRoute
+  '/space-exploration': typeof AuthenticatedSpaceExplorationRoute
+  '/space-home': typeof AuthenticatedSpaceHomeRoute
+  '/virtual-lab': typeof AuthenticatedVirtualLabRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -58,20 +141,68 @@ export interface FileRoutesById {
   '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
   '/login': typeof LoginRoute
   '/register': typeof RegisterRoute
+  '/_authenticated/community': typeof AuthenticatedCommunityRoute
   '/_authenticated/dashboard': typeof AuthenticatedDashboardRoute
+  '/_authenticated/galactic-alliance': typeof AuthenticatedGalacticAllianceRoute
+  '/_authenticated/lectures': typeof AuthenticatedLecturesRoute
+  '/_authenticated/messages': typeof AuthenticatedMessagesRoute
+  '/_authenticated/profile': typeof AuthenticatedProfileRoute
+  '/_authenticated/science-missions': typeof AuthenticatedScienceMissionsRoute
+  '/_authenticated/settings': typeof AuthenticatedSettingsRoute
+  '/_authenticated/space-exploration': typeof AuthenticatedSpaceExplorationRoute
+  '/_authenticated/space-home': typeof AuthenticatedSpaceHomeRoute
+  '/_authenticated/virtual-lab': typeof AuthenticatedVirtualLabRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/login' | '/register' | '/dashboard'
+  fullPaths:
+    | '/'
+    | '/login'
+    | '/register'
+    | '/community'
+    | '/dashboard'
+    | '/galactic-alliance'
+    | '/lectures'
+    | '/messages'
+    | '/profile'
+    | '/science-missions'
+    | '/settings'
+    | '/space-exploration'
+    | '/space-home'
+    | '/virtual-lab'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/login' | '/register' | '/dashboard'
+  to:
+    | '/'
+    | '/login'
+    | '/register'
+    | '/community'
+    | '/dashboard'
+    | '/galactic-alliance'
+    | '/lectures'
+    | '/messages'
+    | '/profile'
+    | '/science-missions'
+    | '/settings'
+    | '/space-exploration'
+    | '/space-home'
+    | '/virtual-lab'
   id:
     | '__root__'
     | '/'
     | '/_authenticated'
     | '/login'
     | '/register'
+    | '/_authenticated/community'
     | '/_authenticated/dashboard'
+    | '/_authenticated/galactic-alliance'
+    | '/_authenticated/lectures'
+    | '/_authenticated/messages'
+    | '/_authenticated/profile'
+    | '/_authenticated/science-missions'
+    | '/_authenticated/settings'
+    | '/_authenticated/space-exploration'
+    | '/_authenticated/space-home'
+    | '/_authenticated/virtual-lab'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -111,6 +242,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof RegisterRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated/community': {
+      id: '/_authenticated/community'
+      path: '/community'
+      fullPath: '/community'
+      preLoaderRoute: typeof AuthenticatedCommunityRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/dashboard': {
       id: '/_authenticated/dashboard'
       path: '/dashboard'
@@ -118,15 +256,98 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedDashboardRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/galactic-alliance': {
+      id: '/_authenticated/galactic-alliance'
+      path: '/galactic-alliance'
+      fullPath: '/galactic-alliance'
+      preLoaderRoute: typeof AuthenticatedGalacticAllianceRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/lectures': {
+      id: '/_authenticated/lectures'
+      path: '/lectures'
+      fullPath: '/lectures'
+      preLoaderRoute: typeof AuthenticatedLecturesRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/messages': {
+      id: '/_authenticated/messages'
+      path: '/messages'
+      fullPath: '/messages'
+      preLoaderRoute: typeof AuthenticatedMessagesRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/profile': {
+      id: '/_authenticated/profile'
+      path: '/profile'
+      fullPath: '/profile'
+      preLoaderRoute: typeof AuthenticatedProfileRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/science-missions': {
+      id: '/_authenticated/science-missions'
+      path: '/science-missions'
+      fullPath: '/science-missions'
+      preLoaderRoute: typeof AuthenticatedScienceMissionsRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/settings': {
+      id: '/_authenticated/settings'
+      path: '/settings'
+      fullPath: '/settings'
+      preLoaderRoute: typeof AuthenticatedSettingsRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/space-exploration': {
+      id: '/_authenticated/space-exploration'
+      path: '/space-exploration'
+      fullPath: '/space-exploration'
+      preLoaderRoute: typeof AuthenticatedSpaceExplorationRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/space-home': {
+      id: '/_authenticated/space-home'
+      path: '/space-home'
+      fullPath: '/space-home'
+      preLoaderRoute: typeof AuthenticatedSpaceHomeRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/virtual-lab': {
+      id: '/_authenticated/virtual-lab'
+      path: '/virtual-lab'
+      fullPath: '/virtual-lab'
+      preLoaderRoute: typeof AuthenticatedVirtualLabRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
   }
 }
 
 interface AuthenticatedRouteRouteChildren {
+  AuthenticatedCommunityRoute: typeof AuthenticatedCommunityRoute
   AuthenticatedDashboardRoute: typeof AuthenticatedDashboardRoute
+  AuthenticatedGalacticAllianceRoute: typeof AuthenticatedGalacticAllianceRoute
+  AuthenticatedLecturesRoute: typeof AuthenticatedLecturesRoute
+  AuthenticatedMessagesRoute: typeof AuthenticatedMessagesRoute
+  AuthenticatedProfileRoute: typeof AuthenticatedProfileRoute
+  AuthenticatedScienceMissionsRoute: typeof AuthenticatedScienceMissionsRoute
+  AuthenticatedSettingsRoute: typeof AuthenticatedSettingsRoute
+  AuthenticatedSpaceExplorationRoute: typeof AuthenticatedSpaceExplorationRoute
+  AuthenticatedSpaceHomeRoute: typeof AuthenticatedSpaceHomeRoute
+  AuthenticatedVirtualLabRoute: typeof AuthenticatedVirtualLabRoute
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedCommunityRoute: AuthenticatedCommunityRoute,
   AuthenticatedDashboardRoute: AuthenticatedDashboardRoute,
+  AuthenticatedGalacticAllianceRoute: AuthenticatedGalacticAllianceRoute,
+  AuthenticatedLecturesRoute: AuthenticatedLecturesRoute,
+  AuthenticatedMessagesRoute: AuthenticatedMessagesRoute,
+  AuthenticatedProfileRoute: AuthenticatedProfileRoute,
+  AuthenticatedScienceMissionsRoute: AuthenticatedScienceMissionsRoute,
+  AuthenticatedSettingsRoute: AuthenticatedSettingsRoute,
+  AuthenticatedSpaceExplorationRoute: AuthenticatedSpaceExplorationRoute,
+  AuthenticatedSpaceHomeRoute: AuthenticatedSpaceHomeRoute,
+  AuthenticatedVirtualLabRoute: AuthenticatedVirtualLabRoute,
 }
 
 const AuthenticatedRouteRouteWithChildren =
