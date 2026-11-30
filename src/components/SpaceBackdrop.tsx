@@ -1,5 +1,5 @@
 
-import { useState } from "react";
+import earthImage from "@/assets/earth.jpg";
 
 const STARS = [
   { top: "8%", left: "14%" },
@@ -23,7 +23,7 @@ export function SpaceBackdrop() {
       <div
         className="absolute inset-0 bg-cover bg-center bg-no-repeat opacity-35"
         style={{
-          backgroundImage: "url('/src/assets/earth.jpg')",
+          backgroundImage: `url(${earthImage})`,
         }}
       />
 
