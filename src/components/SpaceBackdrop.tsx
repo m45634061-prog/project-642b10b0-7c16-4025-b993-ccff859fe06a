@@ -21,13 +21,13 @@ export function SpaceBackdrop() {
       aria-hidden="true"
     >
       <div
-        className="absolute inset-0 bg-cover bg-center bg-no-repeat opacity-35"
+        className="absolute inset-0 bg-cover bg-center bg-no-repeat opacity-40"
         style={{
           backgroundImage: `url(${earthImage})`,
         }}
       />
 
-      <div className="absolute inset-0 bg-gradient-to-b from-black/35 via-black/45 to-black/90" />
+      <div className="absolute inset-0 bg-gradient-to-b from-black/30 via-black/50 to-black/90" />
 
       {STARS.map((star, idx) => (
         <span
